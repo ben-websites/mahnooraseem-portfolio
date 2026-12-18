@@ -94,7 +94,11 @@ export function Footer() {
   const clock = useLiveClock(PROFILE.tz);
   const scrollTop = () => {
     const rm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' });
+    if (window.__lenis && !rm) {
+      window.__lenis.scrollTo(0, { duration: 1.4 });
+    } else {
+      window.scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' });
+    }
   };
 
   return (
@@ -160,6 +164,7 @@ export function Lightbox({ item, onClose }) {
   useEffect(() => {
     if (!item) {
       document.body.style.overflow = '';
+      window.__lenis?.start();
       return;
     }
     const onKey = (e) => {
@@ -167,9 +172,11 @@ export function Lightbox({ item, onClose }) {
     };
     document.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
+    window.__lenis?.stop();
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
+      window.__lenis?.start();
     };
   }, [item, onClose]);
 

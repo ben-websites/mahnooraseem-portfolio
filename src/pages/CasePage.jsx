@@ -42,10 +42,14 @@ export default function CasePage({ project }) {
     const el = chRefs.current[i];
     if (!el) return;
     const rm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({
-      top: el.getBoundingClientRect().top + window.scrollY - 110,
-      behavior: rm ? 'auto' : 'smooth',
-    });
+    if (window.__lenis && !rm) {
+      window.__lenis.scrollTo(el, { offset: -110, duration: 1.2 });
+    } else {
+      window.scrollTo({
+        top: el.getBoundingClientRect().top + window.scrollY - 110,
+        behavior: rm ? 'auto' : 'smooth',
+      });
+    }
   };
 
   return (

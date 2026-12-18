@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
 import { PROJECTS } from './data/portfolioData';
 import { Footer, Header, Ledger, MobileMenu } from './components/Layout';
 import { SplitText, clamp, pad } from './utils/ui';
@@ -67,6 +68,44 @@ export default function App() {
   const floatImgRef = useRef(null);
   const busyRef = useRef(false);
   const pendingRef = useRef(false);
+  const lenisRef = useRef(null);
+
+  // Smooth inertial scrolling via Lenis
+  useEffect(() => {
+    const rm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (rm) return;
+    const lenis = new Lenis({
+      lerp: 0.08,
+      duration: 1.25,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
+      infinite: false,
+    });
+    lenisRef.current = lenis;
+    window.__lenis = lenis;
+
+    let rafId;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+      if (window.__lenis === lenis) delete window.__lenis;
+    };
+  }, []);
+
+  // Pause smooth scroll while mobile menu is open
+  useEffect(() => {
+    if (!lenisRef.current) return;
+    if (menuOpen) lenisRef.current.stop();
+    else lenisRef.current.start();
+  }, [menuOpen]);
 
   // Initial reveal curtain
   useEffect(() => {
@@ -136,7 +175,8 @@ export default function App() {
       if (rm) {
         setRoute(next);
         document.title = routeTitle(next);
-        window.scrollTo(0, 0);
+        if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true });
+        else window.scrollTo(0, 0);
         return;
       }
       if (busyRef.current) {
@@ -152,7 +192,8 @@ export default function App() {
       setTimeout(() => {
         setRoute(next);
         document.title = routeTitle(next);
-        window.scrollTo(0, 0);
+        if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true });
+        else window.scrollTo(0, 0);
         setTimeout(() => {
           setCurtainClass('curtain anim-in anim-out');
           setTimeout(startReveals, 140);

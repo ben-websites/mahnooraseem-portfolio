@@ -44,6 +44,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
 html, body { margin: 0; padding: 0; background: var(--ground); color: var(--ink); }
 body {
   font-family: var(--serif); font-weight: 300; font-size: var(--fs-body); line-height: 1.4;
