@@ -205,9 +205,12 @@ p { text-wrap: pretty; }
 
 /* ================= HOME ================= */
 .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: calc(var(--hdr-h) + 28px); }
-.hs { position: relative; height: 44vh; min-height: 290px; overflow: hidden; }
-.hs-track { display: flex; align-items: flex-end; gap: 20px; height: 100%; padding: 28px var(--g) 0; will-change: transform; width: max-content; }
-.hs-it { position: relative; height: var(--h); aspect-ratio: var(--har, 4 / 5); flex: none; display: block; }
+.hs { position: relative; height: 44vh; min-height: 290px; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hs.is-dragging { cursor: grabbing; }
+.hs.is-dragging .hs-it { pointer-events: none; }
+.hs-track { display: flex; align-items: flex-end; gap: 20px; height: 100%; padding: 28px 0 0; padding-right: 20px; will-change: transform; width: max-content; }
+.hs-it { position: relative; height: var(--h); aspect-ratio: var(--har, 4 / 5); flex: none; display: block; -webkit-user-drag: none; }
+.hs-it img { -webkit-user-drag: none; pointer-events: none; }
 .hs-it .plate { height: 100%; width: 100%; aspect-ratio: auto; }
 .hs-cap { position: absolute; left: 0; top: auto; bottom: calc(100% + 8px); white-space: nowrap; color: var(--ink-3); transform: translateY(2px); transition: color var(--d-micro), transform var(--d-ui) var(--ease-expo); }
 .hs-it:hover .hs-cap { color: var(--ink); transform: none; }
@@ -603,10 +606,8 @@ p { text-wrap: pretty; }
   .g12 > * { grid-column: 1 / -1 !important; }
 
   .hero { padding-top: calc(var(--hdr-h) + 18px); }
-  .hs { height: 46vh; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-left: var(--g); scrollbar-width: none; }
-  .hs::-webkit-scrollbar { display: none; }
-  .hs-track { gap: 12px; transform: none !important; }
-  .hs-it { scroll-snap-align: start; }
+  .hs { height: 46vh; overflow: hidden; touch-action: pan-y; }
+  .hs-track { gap: 12px; padding-right: 12px; }
   .hs-cap { opacity: 1; transform: none; font-size: 11px; }
   .hero-txt { padding-top: 6vh; padding-bottom: 9vh; row-gap: 22px; }
 

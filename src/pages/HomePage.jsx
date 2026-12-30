@@ -28,6 +28,7 @@ export default function HomePage() {
   const activeBrand = BRANDINGS[brandIdx];
 
   const trackRef = useRef(null);
+  const hsRef = useRef(null);
   const ixRef = useRef(null);
   const listRef = useRef(null);
 
@@ -35,7 +36,131 @@ export default function HomePage() {
     (p) => filter === 'All' || p.disciplines.includes(filter)
   );
 
-  // Horizontal scroll parallax on hero strip + salon parallax
+  // Super smooth auto-sliding + manually draggable/scrollable infinite hero strip
+  useEffect(() => {
+    const hs = hsRef.current;
+    const track = trackRef.current;
+    if (!hs || !track) return;
+
+    const rm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const BASE_SPEED = rm ? 0 : 42; // gentle px/sec glide
+    let offset = 0;
+    let vel = 0;
+    let currentSpeed = BASE_SPEED;
+    let hovered = false;
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let lastX = 0;
+    let lastT = performance.now();
+    let rafId;
+    let halfW = 0;
+
+    const measure = () => {
+      halfW = track.scrollWidth / 2;
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(track);
+
+    const wrap = (x) => {
+      if (halfW <= 0) return x;
+      let r = x % halfW;
+      if (r < 0) r += halfW;
+      return r;
+    };
+
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+
+      if (!dragging) {
+        const targetSpeed = hovered ? 0 : BASE_SPEED;
+        currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 4.5);
+        offset += currentSpeed * dt + vel * dt;
+        // smooth inertial decay for manual drag/wheel throw
+        vel *= Math.pow(0.06, dt);
+        if (Math.abs(vel) < 0.5) vel = 0;
+      }
+
+      offset = wrap(offset);
+      track.style.transform = `translate3d(${(-offset).toFixed(2)}px,0,0)`;
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+
+    const onEnter = () => { hovered = true; };
+    const onLeave = () => { hovered = false; };
+
+    const onPointerDown = (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+      lastX = e.clientX;
+      vel = 0;
+      hs.classList.add('is-dragging');
+      hs.setPointerCapture?.(e.pointerId);
+    };
+
+    const onPointerMove = (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      if (Math.abs(e.clientX - startX) > 6) moved = true;
+      offset = wrap(offset - dx);
+      // Capture smooth throw velocity
+      vel = vel * 0.65 + (-dx * 38) * 0.35;
+    };
+
+    const onPointerUp = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      hs.classList.remove('is-dragging');
+      hs.releasePointerCapture?.(e.pointerId);
+      if (moved) {
+        // Prevent accidental link click right after dragging
+        const swallowClick = (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+        };
+        hs.addEventListener('click', swallowClick, { capture: true, once: true });
+        setTimeout(() => hs.removeEventListener('click', swallowClick, { capture: true }), 80);
+      }
+    };
+
+    const onWheel = (e) => {
+      // Allow horizontal trackpad scroll or Shift + wheel to glide the strip manually
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+      if (delta === 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      vel += delta * 2.4;
+      vel = clamp(vel, -1800, 1800);
+    };
+
+    hs.addEventListener('pointerenter', onEnter);
+    hs.addEventListener('pointerleave', onLeave);
+    hs.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+    hs.addEventListener('wheel', onWheel, { passive: false });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+      hs.removeEventListener('pointerenter', onEnter);
+      hs.removeEventListener('pointerleave', onLeave);
+      hs.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+      hs.removeEventListener('wheel', onWheel);
+    };
+  }, []);
+
+  // Salon vertical parallax
   useEffect(() => {
     const rm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (rm) return;
@@ -43,10 +168,6 @@ export default function HomePage() {
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const y = window.scrollY || 0;
-        if (trackRef.current && window.innerWidth > 760) {
-          trackRef.current.style.transform = `translate3d(${(-y * 0.42).toFixed(1)}px,0,0)`;
-        }
         if (viewMode === 'salon' && listRef.current) {
           const vh = window.innerHeight;
           const items = listRef.current.querySelectorAll('.it');
@@ -102,22 +223,35 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="hs">
+        <div className="hs" ref={hsRef}>
           <div className="hs-track" ref={trackRef}>
-            {PROJECTS.map((p, i) => (
-              <a
-                key={p.slug}
-                className="hs-it"
-                href={`#case/${p.slug}`}
-                style={{ '--h': `${HS_H[i % HS_H.length]}%`, '--har': p.heroRatio }}
-                data-cur="Open"
-              >
-                <Plate src={p.stripImage} alt={p.title} style={{ '--pd': `${Math.min(i, 8) * 70}ms` }} />
-                <span className="hs-cap cap">
-                  {pad(i + 1)} {p.client}
-                </span>
-              </a>
-            ))}
+            {[...PROJECTS, ...PROJECTS].map((p, idx) => {
+              const i = idx % PROJECTS.length;
+              const isDup = idx >= PROJECTS.length;
+              return (
+                <a
+                  key={`${p.slug}-${idx}`}
+                  className="hs-it"
+                  href={`#case/${p.slug}`}
+                  draggable={false}
+                  aria-hidden={isDup ? 'true' : undefined}
+                  tabIndex={isDup ? -1 : undefined}
+                  style={{ '--h': `${HS_H[i % HS_H.length]}%`, '--har': p.heroRatio }}
+                  data-cur="Open"
+                >
+                  <Plate
+                    src={p.stripImage}
+                    alt={isDup ? '' : p.title}
+                    manual={isDup}
+                    className={isDup ? 'in' : ''}
+                    style={{ '--pd': `${Math.min(i, 8) * 60}ms` }}
+                  />
+                  <span className="hs-cap cap">
+                    {pad(i + 1)} {p.client}
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </div>
 
