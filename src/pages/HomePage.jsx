@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { DISCIPLINES, METHOD, NOW, PROFILE, PROJECTS } from '../data/portfolioData';
+import { BRANDINGS, DISCIPLINES, METHOD, NOW, PROFILE, PROJECTS } from '../data/portfolioData';
 import { ArrowButton, Heading, Plate, clamp, discLabel, pad } from '../utils/ui';
+import { Lightbox } from '../components/Layout';
 
 const HS_H = [80, 96, 62, 74, 92, 68, 84, 58, 94, 70, 64, 78, 82, 96, 60, 74, 80, 92, 62, 76];
 
@@ -21,6 +22,10 @@ export default function HomePage() {
   const [methodIdx, setMethodIdx] = useState(0);
   const [prevMethodIdx, setPrevMethodIdx] = useState(null);
   const [methodPaused, setMethodPaused] = useState(false);
+  const [brandIdx, setBrandIdx] = useState(0);
+  const [lightboxItem, setLightboxItem] = useState(null);
+
+  const activeBrand = BRANDINGS[brandIdx];
 
   const trackRef = useRef(null);
   const ixRef = useRef(null);
@@ -208,6 +213,109 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="bi wrap">
+        <div className="bi-head g12">
+          <Heading
+            tag="h2"
+            className="h2"
+            text={'Logo & brand\nidentity systems.'}
+            label="Branding"
+          />
+          <div className="bi-head-side" data-rv="">
+            <p className="st" style={{ maxWidth: '28em' }}>
+              Five complete visual identities with custom marks, typography, color systems, stationery, and packaging mockups.
+            </p>
+            <ArrowButton label="See all 5 identities" href="#branding" className="ab-pill" />
+          </div>
+        </div>
+
+        <div className="bi-tabs" role="tablist" aria-label="Brand identities">
+          {BRANDINGS.map((b, i) => (
+            <button
+              key={b.slug}
+              type="button"
+              role="tab"
+              aria-selected={brandIdx === i}
+              className={`bi-tab ${brandIdx === i ? 'is-on' : ''}`}
+              onClick={() => setBrandIdx(i)}
+            >
+              <span className="num">{b.n}</span>
+              <span className="bi-tab-name">{b.name}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="bi-stage" key={activeBrand.slug}>
+          <div className="bi-stage-media">
+            <button
+              type="button"
+              className="bi-card"
+              data-cur="Zoom"
+              onClick={() =>
+                setLightboxItem({
+                  src: activeBrand.stationery,
+                  title: `${activeBrand.name} — Stationery & Business Cards`,
+                  caption: `${activeBrand.tagline} · ${activeBrand.category}`,
+                })
+              }
+            >
+              <img
+                src={activeBrand.stationery}
+                alt={`${activeBrand.name} stationery mockup`}
+              />
+            </button>
+          </div>
+
+          <div className="bi-stage-info">
+            <span className="cap paren">
+              {activeBrand.n} / {pad(BRANDINGS.length)} — {activeBrand.category}
+            </span>
+            <h3 className="disp h2">{activeBrand.name}</h3>
+            <p className="bi-tag">“{activeBrand.tagline}”</p>
+            <p className="bi-dek">{activeBrand.dek}</p>
+
+            <div className="bi-specs">
+              <div className="bi-spec-row">
+                <span className="cap">Palette</span>
+                <div className="bi-swatches">
+                  {activeBrand.palette.map((c) => (
+                    <span key={c.hex} className="bi-swatch">
+                      <span className="bi-dot" style={{ background: c.hex }} />
+                      <span className="cap-r num">
+                        {c.label} · {c.hex}
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bi-spec-row">
+                <span className="cap">Typography</span>
+                <span className="cap-r">{activeBrand.font}</span>
+              </div>
+            </div>
+
+            <div className="bi-actions">
+              <ArrowButton
+                as="button"
+                label="View full brand board"
+                className="ab-pill"
+                onClick={() =>
+                  setLightboxItem({
+                    src: activeBrand.board,
+                    title: `${activeBrand.name} — Full Brand Board`,
+                    caption: `${activeBrand.tagline} · ${activeBrand.font} · ${activeBrand.palette.map((p) => p.hex).join(' / ')}`,
+                  })
+                }
+              />
+              <a className="cap ul" href="#branding">
+                All 5 systems →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section
         className={`md dark ${methodPaused ? 'is-paused' : ''}`}
         data-dark=""
@@ -276,6 +384,8 @@ export default function HomePage() {
         </div>
         <p className="skip">{NOW.join(', ')}</p>
       </section>
+
+      <Lightbox item={lightboxItem} onClose={() => setLightboxItem(null)} />
     </>
   );
 }

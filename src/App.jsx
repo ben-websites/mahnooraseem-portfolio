@@ -5,6 +5,7 @@ import { Footer, Header, Ledger, MobileMenu } from './components/Layout';
 import { SplitText, clamp, pad } from './utils/ui';
 import HomePage from './pages/HomePage';
 import WorkPage from './pages/WorkPage';
+import BrandingPage from './pages/BrandingPage';
 import CasePage from './pages/CasePage';
 import AboutPage from './pages/AboutPage';
 import JournalPage from './pages/JournalPage';
@@ -14,6 +15,7 @@ function parseHash() {
   const h = (window.location.hash || '').replace(/^#\/?/, '');
   if (!h || h === 'home') return { name: 'home' };
   if (h === 'work') return { name: 'work' };
+  if (h === 'branding' || h === 'logos') return { name: 'branding' };
   if (h === 'about' || h === 'studio' || h === 'profile') return { name: 'about' };
   if (h === 'journal' || h === 'notes') return { name: 'journal' };
   const jm = h.match(/^(?:journal|notes)\/([\w-]+)$/);
@@ -30,6 +32,7 @@ function parseHash() {
 function routeLabel(r) {
   if (r.name === 'home') return ['Index', 'Mahnoor Aseem'];
   if (r.name === 'work') return ['Archive', 'The work'];
+  if (r.name === 'branding') return ['Branding', 'Five identities'];
   if (r.name === 'about') return ['Profile', 'About Mahnoor'];
   if (r.name === 'journal') return ['Notes', r.slug ? 'Essay' : 'Journal'];
   if (r.name === 'contact') return ['Contact', 'Say hello'];
@@ -42,6 +45,7 @@ function routeTitle(r) {
   const map = {
     home: 'Graphic Designer & Visual Storyteller',
     work: 'Work Archive',
+    branding: 'Logo & Brand Identity Systems',
     about: 'Profile & Toolkit',
     journal: 'Notes on the Craft',
     contact: 'Contact',
@@ -396,6 +400,7 @@ export default function App() {
 
   const renderPage = () => {
     if (route.name === 'work') return <WorkPage />;
+    if (route.name === 'branding') return <BrandingPage />;
     if (route.name === 'case') return <CasePage project={route.p} />;
     if (route.name === 'about') return <AboutPage />;
     if (route.name === 'journal') return <JournalPage slug={route.slug} />;

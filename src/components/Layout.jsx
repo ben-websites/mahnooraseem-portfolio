@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { PROFILE, PROJECTS, JOURNAL } from '../data/portfolioData';
+import { PROFILE, PROJECTS, JOURNAL, BRANDINGS } from '../data/portfolioData';
 import { ArrowButton, SplitText, pad, useLiveClock } from '../utils/ui';
 
 export function Header({ route, menuOpen, setMenuOpen, onDark }) {
@@ -20,6 +20,9 @@ export function Header({ route, menuOpen, setMenuOpen, onDark }) {
       <nav className="hdr-nav" aria-label="Primary">
         <a href="#work" className={isOn('work') ? 'is-on' : ''}>
           Work<sup>{pad(PROJECTS.length)}</sup>
+        </a>
+        <a href="#branding" className={isOn('branding') ? 'is-on' : ''}>
+          Branding<sup>{pad(BRANDINGS.length)}</sup>
         </a>
         <a href="#about" className={isOn('about') ? 'is-on' : ''}>
           Profile
@@ -48,9 +51,10 @@ export function MobileMenu({ open, close }) {
   const links = [
     { href: '#home', n: '01', label: 'Home' },
     { href: '#work', n: '02', label: 'Work' },
-    { href: '#about', n: '03', label: 'Profile' },
-    { href: '#journal', n: '04', label: 'Notes' },
-    { href: '#contact', n: '05', label: 'Contact' },
+    { href: '#branding', n: '03', label: 'Branding' },
+    { href: '#about', n: '04', label: 'Profile' },
+    { href: '#journal', n: '05', label: 'Notes' },
+    { href: '#contact', n: '06', label: 'Contact' },
   ];
   return (
     <div className={`menu ${open ? 'is-open' : ''}`} id="menu" aria-hidden={!open}>
@@ -125,6 +129,7 @@ export function Footer() {
           <span className="cap paren">Index</span>
           <a className="cap-r ul" href="#home">Index</a>
           <a className="cap-r ul" href="#work">Work</a>
+          <a className="cap-r ul" href="#branding">Branding</a>
           <a className="cap-r ul" href="#about">Profile</a>
           <a className="cap-r ul" href="#journal">Notes</a>
           <a className="cap-r ul" href="#contact">Contact</a>

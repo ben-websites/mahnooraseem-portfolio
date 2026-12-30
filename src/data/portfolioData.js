@@ -498,12 +498,100 @@ export const STRENGTHS = [
 ];
 
 export const NOW = [
-  'Brand Identity Posters',
+  'Brand Identity Systems',
+  'Logo & Stationery Design',
   'Outdoor Billboard Campaigns',
   'Cinematic Movie Key Art',
   'Adobe Creative Cloud Craft',
   'Photo Retouching & Grading',
-  'Short-Form Reels & Motion',
+];
+
+export const BRANDINGS = [
+  {
+    slug: 'ok-perfumes',
+    n: '01',
+    name: 'OK',
+    tagline: 'Elegance That Lingers',
+    category: 'Luxury Fragrance',
+    font: 'Cinzel Decorative',
+    palette: [
+      { hex: '#713B42', label: 'Burgundy' },
+      { hex: '#F7F1EB', label: 'Ivory' },
+      { hex: '#CBB8B2', label: 'Dusty Rose' },
+    ],
+    stationery: '/branding/ok-stationery.jpg',
+    board: '/branding/ok-board.jpg',
+    dek: 'An intertwined calligraphic monogram designed for fine perfumery — extending across glass flacons, gift boxes, embossed swing tags, shopping bags, and burgundy stationery.',
+    deliverables: ['Monogram Logo', 'Color & Type System', 'Letterhead & Cards', 'Packaging Mockups'],
+  },
+  {
+    slug: 'aven',
+    n: '02',
+    name: 'AVEN',
+    tagline: 'Step Ahead',
+    category: 'Athletic Footwear',
+    font: 'Eras Bold ITC',
+    palette: [
+      { hex: '#234C3A', label: 'Forest Green' },
+      { hex: '#111111', label: 'Jet Black' },
+      { hex: '#FFFFFF', label: 'Clean White' },
+    ],
+    stationery: '/branding/aven-stationery.jpg',
+    board: '/branding/aven-board.jpg',
+    dek: 'A kinetic wordmark integrating a sleek sneaker silhouette directly inside the letterform — built for footwear panels, storefront signage, apparel, shoeboxes, and corporate stationery.',
+    deliverables: ['Custom Wordmark', 'Brand Guidelines', 'Stationery Suite', 'Apparel & Signage'],
+  },
+  {
+    slug: 'octafry',
+    n: '03',
+    name: 'OCTAFRY',
+    tagline: 'Taste the Ocean',
+    category: 'Seafood & QSR',
+    font: 'Berlin Sans FB Demi Bold',
+    palette: [
+      { hex: '#EA323B', label: 'Crimson Red' },
+      { hex: '#111111', label: 'Ink Black' },
+      { hex: '#FFFFFF', label: 'Paper White' },
+    ],
+    stationery: '/branding/octafry-stationery.jpg',
+    board: '/branding/octafry-board.jpg',
+    dek: 'A playful mascot-driven seafood identity pairing an octopus icon inside the initial “O” with hand-drawn tentacle line art across takeout bags, cups, buckets, and letterhead.',
+    deliverables: ['Mascot Logo Mark', 'Illustration System', 'Packaging Suite', 'Stationery Design'],
+  },
+  {
+    slug: 'amore-rosso',
+    n: '04',
+    name: 'Amore Rosso',
+    tagline: 'Where Love Meets The Pour',
+    category: 'Hospitality & Wine',
+    font: 'Cherish',
+    palette: [
+      { hex: '#630207', label: 'Deep Wine' },
+      { hex: '#F8F4F0', label: 'Parchment' },
+      { hex: '#1B1819', label: 'Charcoal' },
+    ],
+    stationery: '/branding/amore-rosso-stationery.jpg',
+    board: '/branding/amore-rosso-board.jpg',
+    dek: 'An intimate emblem uniting two clinking wine glasses into a heart crest — applied to illuminated signage, textured burgundy cards, menus, and refined wave-accented stationery.',
+    deliverables: ['Emblem & Crest', 'Light & Dark Lockups', 'Stationery Suite', 'Signage & Cards'],
+  },
+  {
+    slug: 'melta',
+    n: '05',
+    name: 'MELTA',
+    tagline: 'Premium Ice Cream',
+    category: 'Artisan Dessert',
+    font: 'Poppins (Light)',
+    palette: [
+      { hex: '#493126', label: 'Espresso' },
+      { hex: '#F5EFE9', label: 'Warm Cream' },
+      { hex: '#B9ABA0', label: 'Cocoa Mist' },
+    ],
+    stationery: '/branding/melta-stationery.jpg',
+    board: '/branding/melta-board.jpg',
+    dek: 'A minimal single-line swirl forming a soft-serve cone above light tracked sans lettering — carried effortlessly across pint tubs, cone wraps, dessert boxes, bags, and stationery.',
+    deliverables: ['Minimal Line Mark', 'Packaging Collection', 'Stationery Suite', 'Color System'],
+  },
 ];
 
 export const JOURNAL = [
