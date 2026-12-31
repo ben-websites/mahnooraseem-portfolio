@@ -365,10 +365,62 @@ const RAW_ARTWORKS = [
       'Showcases playful motion direction, strong CTAs, and rhythmic product staging designed directly inside Figma.',
     metric: { n: 60, unit: 'fps', label: 'Smooth prototype transitions' },
   },
+  // Commercial Ads (Premiere Pro — 3 edited commercial videos)
+  {
+    slug: 'garnier-commercial-ad',
+    client: 'Garnier — Premiere Pro',
+    title: 'Skin Naturals Vertical Reel',
+    year: 2026,
+    disciplines: ['Commercial Ads'],
+    mediaType: 'video',
+    videoSrc: '/videos/garnier-commercial.mp4',
+    heroImage: '/videos/garnier-commercial.mp4',
+    heroRatio: '9 / 16',
+    tools: 'Premiere Pro, After Effects',
+    format: '9:16 Vertical Commercial Ad',
+    dek: 'Dynamic vertical product reel showcasing Garnier Bright Complete Vitamin C, Bright Anti-Acne 2%, and Sakura Glow Ceramide with botanical accents and clean color transitions.',
+    summary:
+      'Edited for modern social reels using synchronized slide transitions, crisp ingredient cutouts, bold background typography, and harmonious pastel color blocking.',
+    metric: { n: 13, unit: 's', label: 'Vertical reel duration' },
+  },
+  {
+    slug: 'iphone-18-pro-commercial',
+    client: 'Apple Concept — Premiere Pro',
+    title: 'iPhone 18 Pro Launch Film',
+    year: 2026,
+    disciplines: ['Commercial Ads'],
+    mediaType: 'video',
+    videoSrc: '/videos/iphone-commercial.mp4',
+    heroImage: '/videos/iphone-commercial.mp4',
+    heroRatio: '16 / 9',
+    tools: 'Premiere Pro, After Effects',
+    format: '16:9 Launch Commercial',
+    dek: 'Minimalist keynote-style launch commercial highlighting the iPhone 18 Pro lineup across Silver, A20 Pro, All-Day Battery, and Deep Plum finishes.',
+    summary:
+      'Restrained white space, sharp sans typography, and smooth lateral reveals mirror flagship hardware advertising pacing.',
+    metric: { n: 11, unit: 's', label: 'Clean keynote edit' },
+  },
+  {
+    slug: 'cadbury-dairy-milk-commercial',
+    client: 'Cadbury — Premiere Pro',
+    title: 'Dairy Milk Flavor Commercial',
+    year: 2026,
+    disciplines: ['Commercial Ads'],
+    mediaType: 'video',
+    videoSrc: '/videos/cadbury-commercial.mp4',
+    heroImage: '/videos/cadbury-commercial.mp4',
+    heroRatio: '16 / 9',
+    tools: 'Premiere Pro, After Effects',
+    format: '16:9 Brand Commercial',
+    dek: 'High-energy purple commercial spot transitioning from dynamic milk splashes into Classic, Fruit & Nut, Roasted Almond, and flowing Caramel bars.',
+    summary:
+      'Rhythmic cuts, layered chocolate and splash visuals, and punchy callout typography build appetite appeal from opening frame to “Choose Your Favorite.”',
+    metric: { n: 27, unit: 's', label: 'Full commercial runtime' },
+  },
 ];
 
-// Commercial Ads (Premiere Pro) — add future ad videos here
-export const COMMERCIAL_ADS = [];
+// Commercial Ads (Premiere Pro)
+export const COMMERCIAL_ADS = PROJECTS.filter((p) => p.disciplines.includes('Commercial Ads'));
 
 // Expand each artwork cleanly into a full editorial CasePage structure (all 20 artworks)
 export const PROJECTS = RAW_ARTWORKS.map((a) => {
