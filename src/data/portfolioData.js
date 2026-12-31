@@ -19,7 +19,14 @@ export const PROFILE = {
     'Creative and detail-driven Graphic Designer specializing in the Adobe Creative Cloud suite, photo retouching, and video editing. Experienced in turning ideas into clean, scroll-stopping visuals across brand identity, posters, social media campaigns, and short-form reels.',
 };
 
-export const DISCIPLINES = ['Brand Posters', 'Social Media', 'Billboards', 'Movie Posters'];
+export const DISCIPLINES = [
+  'Food Posters',
+  'Movie Posters',
+  'Product Manipulation',
+  'Billboards',
+  'Websites on Figma',
+  'Commercial Ads',
+];
 
 const RAW_ARTWORKS = [
   // Row 1: Strong visual openers across all 4 categories
@@ -28,7 +35,7 @@ const RAW_ARTWORKS = [
     client: 'MOOD Skincare',
     title: 'Hydrating Serum — 30 ml',
     year: 2026,
-    disciplines: ['Brand Posters'],
+    disciplines: ['Product Manipulation'],
     heroImage: '/work/mood-serum.jpg',
     heroRatio: '1 / 1',
     tools: 'Photoshop, Lightroom',
@@ -58,7 +65,7 @@ const RAW_ARTWORKS = [
     client: 'Alkaram',
     title: 'Winter Collection — Flat 25%',
     year: 2026,
-    disciplines: ['Billboards', 'Brand Posters'],
+    disciplines: ['Billboards'],
     heroImage: '/work/alkaram-billboard.jpg',
     heroRatio: '3 / 2',
     tools: 'Photoshop, Illustrator',
@@ -73,7 +80,7 @@ const RAW_ARTWORKS = [
     client: 'Starbucks',
     title: 'Caffè Latte Splash',
     year: 2026,
-    disciplines: ['Social Media', 'Brand Posters'],
+    disciplines: ['Product Manipulation'],
     heroImage: '/work/starbucks-latte.jpg',
     heroRatio: '1 / 1',
     tools: 'Adobe Photoshop',
@@ -103,7 +110,7 @@ const RAW_ARTWORKS = [
     client: 'Cities Dubai',
     title: 'Eau De Parfum',
     year: 2026,
-    disciplines: ['Brand Posters'],
+    disciplines: ['Product Manipulation'],
     heroImage: '/work/cities-dubai.jpg',
     heroRatio: '1 / 1',
     tools: 'Photoshop, Illustrator',
@@ -118,7 +125,7 @@ const RAW_ARTWORKS = [
     client: 'Dunkin’ Donuts',
     title: 'Trio Dose Campaign',
     year: 2026,
-    disciplines: ['Social Media'],
+    disciplines: ['Food Posters'],
     heroImage: '/work/dunkin-trio.jpg',
     heroRatio: '1 / 1',
     tools: 'Photoshop, Canva',
@@ -163,7 +170,7 @@ const RAW_ARTWORKS = [
     client: 'Fanta',
     title: 'Fresh Orange Slice',
     year: 2026,
-    disciplines: ['Social Media', 'Brand Posters'],
+    disciplines: ['Product Manipulation'],
     heroImage: '/work/fanta-orange.jpg',
     heroRatio: '1 / 1',
     tools: 'Adobe Photoshop',
@@ -178,7 +185,7 @@ const RAW_ARTWORKS = [
     client: 'Apple Concept',
     title: 'iPhone 18 Pro — Deep-Red',
     year: 2026,
-    disciplines: ['Billboards', 'Brand Posters'],
+    disciplines: ['Billboards'],
     heroImage: '/work/iphone-18-pro.jpg',
     heroRatio: '3 / 2',
     tools: 'Photoshop, Illustrator',
@@ -193,7 +200,7 @@ const RAW_ARTWORKS = [
     client: 'Sonic Core',
     title: 'Smart Watch Showcase',
     year: 2026,
-    disciplines: ['Brand Posters'],
+    disciplines: ['Product Manipulation'],
     heroImage: '/work/sonic-core.jpg',
     heroRatio: '1 / 1',
     tools: 'Adobe Photoshop',
@@ -208,7 +215,7 @@ const RAW_ARTWORKS = [
     client: 'Italian Kitchen',
     title: 'Pasta — Taste of Italy',
     year: 2026,
-    disciplines: ['Social Media'],
+    disciplines: ['Food Posters'],
     heroImage: '/work/pasta-poster.jpg',
     heroRatio: '1 / 1',
     tools: 'Photoshop, Illustrator',
@@ -238,7 +245,7 @@ const RAW_ARTWORKS = [
     client: 'Lay’s',
     title: 'Crunch Alert — 20% Extra',
     year: 2026,
-    disciplines: ['Billboards', 'Social Media'],
+    disciplines: ['Billboards'],
     heroImage: '/work/lays-billboard.jpg',
     heroRatio: '3 / 2',
     tools: 'Photoshop, Illustrator',
@@ -253,7 +260,7 @@ const RAW_ARTWORKS = [
     client: 'Wireless Audio',
     title: 'Sound Beyond Limits',
     year: 2026,
-    disciplines: ['Brand Posters', 'Social Media'],
+    disciplines: ['Product Manipulation'],
     heroImage: '/work/headphones-poster.jpg',
     heroRatio: '1 / 1',
     tools: 'Adobe Photoshop',
@@ -268,7 +275,7 @@ const RAW_ARTWORKS = [
     client: 'Food Promo',
     title: 'Cheesy Pepperoni Pizza',
     year: 2026,
-    disciplines: ['Social Media'],
+    disciplines: ['Food Posters'],
     heroImage: '/work/pizza-poster.jpg',
     heroRatio: '1 / 1',
     tools: 'Photoshop, Canva',
@@ -313,7 +320,7 @@ const RAW_ARTWORKS = [
     client: 'Fast Food',
     title: 'Cheese Burger Promo',
     year: 2026,
-    disciplines: ['Social Media'],
+    disciplines: ['Food Posters'],
     heroImage: '/work/burger-poster.jpg',
     heroRatio: '1 / 1',
     tools: 'Photoshop, Canva',
@@ -323,7 +330,45 @@ const RAW_ARTWORKS = [
       'Subtle repeated background typography adds editorial rhythm behind the stacked double-patty cheese burger cutout.',
     metric: { n: 99, unit: 'PKR', label: 'Featured promo offer' },
   },
+  // Websites on Figma (2 interactive prototype videos)
+  {
+    slug: 'pepsi-figma-website',
+    client: 'Pepsi — Figma',
+    title: 'Get More With Pepsi (Interactive UI)',
+    year: 2026,
+    disciplines: ['Websites on Figma'],
+    mediaType: 'video',
+    videoSrc: '/videos/pepsi-figma.mp4',
+    heroImage: '/videos/pepsi-figma.mp4',
+    heroRatio: '16 / 10',
+    tools: 'Figma, Smart Animate',
+    format: 'Interactive Website Prototype',
+    dek: 'Interactive Figma web prototype for Pepsi featuring a bold royal-blue hero, flavor selector across 8 cans, Zero Sugar transition, and nutrition detail screens.',
+    summary:
+      'Designed and prototyped inside Figma using Smart Animate easing to deliver smooth product switching, clear hierarchy, and modern beverage e-commerce storytelling.',
+    metric: { n: 8, unit: '', label: 'Can flavors in UI grid' },
+  },
+  {
+    slug: 'refreshing-drinks-figma',
+    client: 'Beverage UI — Figma',
+    title: 'Refreshing Drinks Web Prototype',
+    year: 2026,
+    disciplines: ['Websites on Figma'],
+    mediaType: 'video',
+    videoSrc: '/videos/refreshing-drinks-figma.mp4',
+    heroImage: '/videos/refreshing-drinks-figma.mp4',
+    heroRatio: '1 / 1',
+    tools: 'Figma, Smart Animate',
+    format: 'Kinetic Web UI Prototype',
+    dek: 'Vibrant beverage landing page prototype combining oversized kinetic typography, layered can mockups, bold color contrast, and smooth section transitions.',
+    summary:
+      'Showcases playful motion direction, strong CTAs, and rhythmic product staging designed directly inside Figma.',
+    metric: { n: 60, unit: 'fps', label: 'Smooth prototype transitions' },
+  },
 ];
+
+// Commercial Ads (Premiere Pro) — add future ad videos here
+export const COMMERCIAL_ADS = [];
 
 // Expand each artwork cleanly into a full editorial CasePage structure (all 20 artworks)
 export const PROJECTS = RAW_ARTWORKS.map((a) => {

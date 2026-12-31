@@ -92,12 +92,12 @@ p { text-wrap: pretty; }
 .plate { position: relative; overflow: hidden; background: var(--surface); aspect-ratio: var(--ar, 4 / 5);
   clip-path: inset(100% 0 0 0); transition: clip-path var(--d-ed) var(--ease-expo) var(--pd, 0ms); }
 .plate.in { clip-path: inset(0 0 0 0); }
-.plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+.plate img, .plate video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   transform: translate3d(var(--mx, 0px), calc(var(--my, 0px) + var(--py, 0px)), 0) scale(var(--sc, 1.08));
   transition: transform var(--d-ed) var(--ease-drift); will-change: transform; }
-.plate.in img { --sc: 1.0; }
-.plate.zoom img { --sc: 1.045; }
-.plate.contain img { object-fit: contain; background: var(--surface); }
+.plate.in img, .plate.in video { --sc: 1.0; }
+.plate.zoom img, .plate.zoom video { --sc: 1.045; }
+.plate.contain img, .plate.contain video { object-fit: contain; background: var(--surface); }
 
 /* arrow button (two stacked arrows swap) */
 .ab { display: inline-flex; align-items: center; gap: 12px; font-family: var(--sans); font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; cursor: pointer; }
@@ -357,8 +357,11 @@ p { text-wrap: pretty; }
 .cs-showcase { margin-top: 7vh; }
 .cs-showcase-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
 .cs-showcase-media { display: flex; align-items: center; justify-content: center; background: var(--surface); border-radius: var(--r-s); padding: clamp(14px, 2vw, 28px); cursor: zoom-in; width: 100%; overflow: hidden; }
-.cs-showcase-media img { width: auto; max-width: 100%; max-height: 78vh; height: auto; display: block; border-radius: 2px; box-shadow: 0 18px 46px rgba(34, 31, 32, .12); transition: transform var(--d-ed) var(--ease-drift); }
+.cs-showcase-media img, .cs-showcase-media video { width: auto; max-width: 100%; max-height: 78vh; height: auto; display: block; border-radius: 2px; box-shadow: 0 18px 46px rgba(34, 31, 32, .12); transition: transform var(--d-ed) var(--ease-drift); }
 .cs-showcase-media:hover img { transform: scale(1.018); }
+
+/* Empty category placeholder (Commercial Ads on Premiere Pro) */
+.ix-soon { margin: 2vh var(--g) 0; padding: 10vh var(--g); border-top: var(--hair); border-bottom: var(--hair-soft); background: var(--surface); border-radius: var(--r-s); display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
 .cs-showcase-info { display: flex; flex-direction: column; gap: 18px; position: sticky; top: calc(var(--hdr-h) + 32px); padding-top: 6px; }
 .cs-showcase-note { margin: 0; font-family: var(--serif); font-size: clamp(18px, 1.35vw, 22px); line-height: 1.5; color: var(--ink-2); }
 .cs-showcase-actions { margin-top: 10px; }

@@ -116,7 +116,9 @@ export function ArrowButton({ label, href, className = '', onClick, type, as = '
   );
 }
 
-export function Plate({ src, alt = '', className = '', style, manual = false, contain = false, ...rest }) {
+export function Plate({ src, videoSrc, alt = '', className = '', style, manual = false, contain = false, ...rest }) {
+  const isVideo = Boolean(videoSrc || (typeof src === 'string' && /\.(mp4|webm|mov)$/i.test(src)));
+  const mediaSrc = videoSrc || src;
   return (
     <div
       className={`plate ${contain ? 'contain ' : ''}${className}`}
@@ -124,7 +126,11 @@ export function Plate({ src, alt = '', className = '', style, manual = false, co
       style={style}
       {...rest}
     >
-      <img src={src} alt={alt} loading="lazy" />
+      {isVideo ? (
+        <video src={mediaSrc} autoPlay muted loop playsInline preload="metadata" aria-label={alt} />
+      ) : (
+        <img src={mediaSrc} alt={alt} loading="lazy" />
+      )}
     </div>
   );
 }

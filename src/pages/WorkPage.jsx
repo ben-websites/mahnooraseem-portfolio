@@ -67,7 +67,7 @@ export default function WorkPage() {
     <>
       <section className="wk-head wrap">
         <div className="g12">
-          <Heading tag="h1" className="mega" text={'Twenty artworks,\none archive.'} label="Archive" />
+          <Heading tag="h1" className="mega" text={'Posters, web UI\n& video craft.'} label="Archive" />
           <p className="st wk-dek" data-rv="">
             A complete selection of posters, outdoor billboards, product studies, and cinematic movie key art. Filter by discipline or hover a title to bring its plate forward.
           </p>
@@ -115,6 +115,7 @@ export default function WorkPage() {
               <Plate
                 key={p.slug}
                 src={p.heroImage}
+                videoSrc={p.videoSrc}
                 alt={p.title}
                 manual
                 contain
@@ -124,42 +125,53 @@ export default function WorkPage() {
           </div>
           <div className="wk-stage-cap">
             <span className="cap num">
-              {pad(activeIdx + 1)} / {pad(visible.length)}
+              {visible.length ? `${pad(activeIdx + 1)} / ${pad(visible.length)}` : '00 / 00'}
             </span>
             <span className="cap-r">
-              {activeProject.client} — {activeProject.year}
+              {visible.length ? `${activeProject.client} — ${activeProject.year}` : `${filter} — Coming soon`}
             </span>
           </div>
         </div>
 
-        <div className="wk-list has-active">
-          {visible.map((p, i) => (
-            <a
-              key={p.slug}
-              ref={(el) => {
-                rowRefs.current[p.slug] = el;
-              }}
-              className={`wk-row ${p.slug === activeSlug ? 'is-on' : ''}`}
-              href={`#case/${p.slug}`}
-              data-cur="Read"
-              onPointerEnter={() => {
-                if (window.innerWidth > 760) setActive(p.slug);
-              }}
-            >
-              <Plate src={p.heroImage} alt={p.title} contain />
-              <span className="wk-row-n">{pad(i + 1)}</span>
-              <span className="wk-row-b">
-                <span className="cap">{p.client}</span>
-                <span className="wk-row-t">{p.title}</span>
-                <span className="wk-row-m">
-                  <span className="cap-r">{discLabel(p)}</span>
-                  <span className="cap-r">{p.format}</span>
-                  <span className="cap-r num">{p.year}</span>
+        <div className={`wk-list ${visible.length ? 'has-active' : ''}`}>
+          {visible.length === 0 ? (
+            <div className="ix-soon" style={{ margin: 0 }}>
+              <span className="cap paren">{filter} — Adobe Premiere Pro</span>
+              <h3 className="disp h2">Commercial video ads coming soon.</h3>
+              <p className="st" style={{ maxWidth: '34em' }}>
+                Promotional commercial edits, motion graphics, and reels crafted in Adobe Premiere Pro &amp; After Effects will be uploaded here soon.
+              </p>
+              <ArrowButton label="Ask for a reel preview" href="#contact" className="ab-pill" />
+            </div>
+          ) : (
+            visible.map((p, i) => (
+              <a
+                key={p.slug}
+                ref={(el) => {
+                  rowRefs.current[p.slug] = el;
+                }}
+                className={`wk-row ${p.slug === activeSlug ? 'is-on' : ''}`}
+                href={`#case/${p.slug}`}
+                data-cur="Read"
+                onPointerEnter={() => {
+                  if (window.innerWidth > 760) setActive(p.slug);
+                }}
+              >
+                <Plate src={p.heroImage} videoSrc={p.videoSrc} alt={p.title} contain />
+                <span className="wk-row-n">{pad(i + 1)}</span>
+                <span className="wk-row-b">
+                  <span className="cap">{p.client}</span>
+                  <span className="wk-row-t">{p.title}</span>
+                  <span className="wk-row-m">
+                    <span className="cap-r">{discLabel(p)}</span>
+                    <span className="cap-r">{p.format}</span>
+                    <span className="cap-r num">{p.year}</span>
+                  </span>
+                  <ArrowButton as="span" label={p.mediaType === 'video' ? 'Watch prototype' : 'View artwork'} />
                 </span>
-                <ArrowButton as="span" label="View artwork" />
-              </span>
-            </a>
-          ))}
+              </a>
+            ))
+          )}
         </div>
       </section>
     </>

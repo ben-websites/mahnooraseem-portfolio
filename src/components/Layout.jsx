@@ -195,7 +195,11 @@ export function Lightbox({ item, onClose }) {
         </button>
       </div>
       <div className="lb-stage" onClick={(e) => e.stopPropagation()}>
-        <img src={item.src} alt={item.title} />
+        {item.type === 'video' || /\.(mp4|webm|mov)$/i.test(item.src || '') ? (
+          <video src={item.src} controls autoPlay loop playsInline style={{ maxHeight: '76vh', maxWidth: '92vw', borderRadius: 4, background: '#000' }} />
+        ) : (
+          <img src={item.src} alt={item.title} />
+        )}
       </div>
       <div className="lb-bot" onClick={(e) => e.stopPropagation()}>
         <span className="cap-r">{item.caption}</span>

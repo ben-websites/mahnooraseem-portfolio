@@ -241,6 +241,7 @@ export default function HomePage() {
                 >
                   <Plate
                     src={p.stripImage}
+                    videoSrc={p.videoSrc}
                     alt={isDup ? '' : p.title}
                     manual={isDup}
                     className={isDup ? 'in' : ''}
@@ -277,7 +278,7 @@ export default function HomePage() {
 
       <section className="ix" id="ix" data-view={viewMode} ref={ixRef}>
         <div className="ix-head g12 wrap">
-          <Heading tag="h2" className="h2" text={'All twenty,\nposters to film.'} label="Index" />
+          <Heading tag="h2" className="h2" text={'Selected work,\nby category.'} label="Index" />
           <div className="ix-ctrl" data-rv="">
             <div className="ix-row ix-views" role="group" aria-label="Layout">
               {['salon', 'strip', 'index'].map((v, i) => (
@@ -314,36 +315,52 @@ export default function HomePage() {
         </div>
 
         <div className="ix-list" id="ixList" ref={listRef}>
-          {filtered.map((p, i) => {
-            const s = SALON[i % SALON.length];
-            return (
-              <a
-                key={p.slug}
-                className="it is-fresh"
-                href={`#case/${p.slug}`}
-                data-media={p.heroImage}
-                data-cur="Open"
-                data-sp={s.sp}
-                style={{
-                  '--c': s.c,
-                  '--ar': p.heroRatio || '1 / 1',
-                  '--mt': s.mt,
-                  '--mmt': i % 2 ? '10vw' : '0vw',
-                  '--mar': p.heroRatio || '1 / 1',
-                  '--sar': p.heroRatio || '1 / 1',
-                }}
-              >
-                <Plate src={p.heroImage} alt={p.title} className="it-plate" />
-                <span className="it-cap">
-                  <span className="it-no">{pad(i + 1)}</span>
-                  <span className="it-client">{p.client}</span>
-                  <span className="it-title">{p.title}</span>
-                  <span className="it-disc">{discLabel(p)}</span>
-                  <span className="it-year">{p.year}</span>
-                </span>
-              </a>
-            );
-          })}
+          {filtered.length === 0 ? (
+            <div className="ix-soon" style={{ gridColumn: '1 / -1' }}>
+              <span className="cap paren">{filter} — Adobe Premiere Pro</span>
+              <h3 className="disp h2">Commercial video ads coming soon.</h3>
+              <p className="st" style={{ maxWidth: '34em' }}>
+                Motion edits, rhythmic cuts, color grading, and short-form promotional commercials edited in Adobe Premiere Pro &amp; After Effects will be added here shortly.
+              </p>
+              <ArrowButton label="Ask for a reel preview" href="#contact" className="ab-pill" />
+            </div>
+          ) : (
+            filtered.map((p, i) => {
+              const s = SALON[i % SALON.length];
+              return (
+                <a
+                  key={p.slug}
+                  className="it is-fresh"
+                  href={`#case/${p.slug}`}
+                  data-media={p.mediaType === 'video' ? undefined : p.heroImage}
+                  data-cur="Open"
+                  data-sp={s.sp}
+                  style={{
+                    '--c': s.c,
+                    '--ar': p.heroRatio || '1 / 1',
+                    '--mt': s.mt,
+                    '--mmt': i % 2 ? '10vw' : '0vw',
+                    '--mar': p.heroRatio || '1 / 1',
+                    '--sar': p.heroRatio || '1 / 1',
+                  }}
+                >
+                  <Plate
+                    src={p.heroImage}
+                    videoSrc={p.videoSrc}
+                    alt={p.title}
+                    className="it-plate"
+                  />
+                  <span className="it-cap">
+                    <span className="it-no">{pad(i + 1)}</span>
+                    <span className="it-client">{p.client}</span>
+                    <span className="it-title">{p.title}</span>
+                    <span className="it-disc">{discLabel(p)}</span>
+                    <span className="it-year">{p.year}</span>
+                  </span>
+                </a>
+              );
+            })
+          )}
         </div>
       </section>
 

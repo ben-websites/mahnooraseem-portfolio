@@ -75,20 +75,34 @@ export default function CasePage({ project }) {
 
       <section className="cs-showcase wrap">
         <div className="cs-showcase-grid">
-          <button
-            type="button"
-            className="cs-showcase-media"
-            data-cur="Zoom"
-            onClick={() =>
-              setLightboxItem({
-                src: project.heroImage,
-                title: `${project.client} — ${project.title}`,
-                caption: project.dek,
-              })
-            }
-          >
-            <img src={project.heroImage} alt={project.title} />
-          </button>
+          {project.mediaType === 'video' ? (
+            <div className="cs-showcase-media" style={{ cursor: 'default' }}>
+              <video
+                src={project.videoSrc}
+                controls
+                autoPlay
+                muted
+                loop
+                playsInline
+                style={{ width: '100%', maxHeight: '78vh', borderRadius: 4, background: '#000' }}
+              />
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="cs-showcase-media"
+              data-cur="Zoom"
+              onClick={() =>
+                setLightboxItem({
+                  src: project.heroImage,
+                  title: `${project.client} — ${project.title}`,
+                  caption: project.dek,
+                })
+              }
+            >
+              <img src={project.heroImage} alt={project.title} />
+            </button>
+          )}
 
           <div className="cs-showcase-info" data-rv="">
             <a className="cap ul" href="#work" style={{ width: 'max-content' }}>
@@ -104,11 +118,12 @@ export default function CasePage({ project }) {
             <div className="cs-showcase-actions">
               <ArrowButton
                 as="button"
-                label="View full size"
+                label={project.mediaType === 'video' ? 'Expand video' : 'View full size'}
                 className="ab-pill"
                 onClick={() =>
                   setLightboxItem({
-                    src: project.heroImage,
+                    src: project.mediaType === 'video' ? project.videoSrc : project.heroImage,
+                    type: project.mediaType === 'video' ? 'video' : 'image',
                     title: `${project.client} — ${project.title}`,
                     caption: project.dek,
                   })
@@ -212,7 +227,7 @@ export default function CasePage({ project }) {
                 className="cs-gal-item"
                 data-cur="Open"
               >
-                <Plate src={r.heroImage} alt={r.title} contain style={{ '--ar': '4 / 5' }} />
+                <Plate src={r.heroImage} videoSrc={r.videoSrc} alt={r.title} contain style={{ '--ar': '4 / 5' }} />
                 <div className="cs-gal-cap">
                   <span className="cap">{r.client}</span>
                   <p>{r.title}</p>
@@ -227,7 +242,7 @@ export default function CasePage({ project }) {
         className="cs-next"
         href={`#case/${next.slug}`}
         data-cur="Next"
-        data-float={next.heroImage}
+        data-float={next.mediaType === 'video' ? undefined : next.heroImage}
       >
         <span className="cap paren">
           Next artwork ({pad(((idx + 1) % PROJECTS.length) + 1)} / {pad(PROJECTS.length)})
