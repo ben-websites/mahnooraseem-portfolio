@@ -384,23 +384,6 @@ const RAW_ARTWORKS = [
     metric: { n: 13, unit: 's', label: 'Vertical reel duration' },
   },
   {
-    slug: 'iphone-18-pro-commercial',
-    client: 'Apple Concept — Premiere Pro',
-    title: 'iPhone 18 Pro Launch Film',
-    year: 2026,
-    disciplines: ['Commercial Ads'],
-    mediaType: 'video',
-    videoSrc: '/videos/iphone-commercial.mp4',
-    heroImage: '/videos/iphone-commercial.mp4',
-    heroRatio: '16 / 9',
-    tools: 'Premiere Pro, After Effects',
-    format: '16:9 Launch Commercial',
-    dek: 'Minimalist keynote-style launch commercial highlighting the iPhone 18 Pro lineup across Silver, A20 Pro, All-Day Battery, and Deep Plum finishes.',
-    summary:
-      'Restrained white space, sharp sans typography, and smooth lateral reveals mirror flagship hardware advertising pacing.',
-    metric: { n: 11, unit: 's', label: 'Clean keynote edit' },
-  },
-  {
     slug: 'cadbury-dairy-milk-commercial',
     client: 'Cadbury — Premiere Pro',
     title: 'Dairy Milk Flavor Commercial',
@@ -419,10 +402,7 @@ const RAW_ARTWORKS = [
   },
 ];
 
-// Commercial Ads (Premiere Pro)
-export const COMMERCIAL_ADS = PROJECTS.filter((p) => p.disciplines.includes('Commercial Ads'));
-
-// Expand each artwork cleanly into a full editorial CasePage structure (all 20 artworks)
+// Expand each artwork cleanly into a full editorial CasePage structure (all 24 works)
 export const PROJECTS = RAW_ARTWORKS.map((a) => {
   const categoryLead = a.disciplines[0];
   return {
@@ -469,7 +449,7 @@ export const PROJECTS = RAW_ARTWORKS.map((a) => {
     outcomes: [
       a.metric,
       { n: 100, unit: '%', label: 'Original layered composition' },
-      { n: 20, unit: '', label: 'Artworks in portfolio archive' },
+      { n: 24, unit: '', label: 'Works in portfolio archive' },
     ],
     credits: [
       'Design & Manipulation — Mahnoor Aseem',
@@ -479,6 +459,9 @@ export const PROJECTS = RAW_ARTWORKS.map((a) => {
     ],
   };
 });
+
+// Commercial Ads (Premiere Pro)
+export const COMMERCIAL_ADS = PROJECTS.filter((p) => p.disciplines.includes('Commercial Ads'));
 
 export const METHOD = [
   {
